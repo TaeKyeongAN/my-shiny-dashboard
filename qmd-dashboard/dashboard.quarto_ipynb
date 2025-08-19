@@ -1,0 +1,90 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Penguin Bills\"\n",
+        "format: dashboard\n",
+        "server: shiny\n",
+        "---"
+      ],
+      "id": "c4775727"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import seaborn as sns\n",
+        "penguins = sns.load_dataset(\"penguins\")"
+      ],
+      "id": "b4408399",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## {.sidebar}"
+      ],
+      "id": "0d41a985"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "from shiny.express import render, ui\n",
+        "ui.input_select(\"x\",\n",
+        "                \"Variable:\",\n",
+        "                choices=[\"bill_length_mm\", \"bill_depth_mm\"])\n",
+        "ui.input_select(\"dist\", \n",
+        "                \"Distribution:\", \n",
+        "                choices=[\"hist\", \"kde\"])\n",
+        "ui.input_checkbox(\"rug\",\n",
+        "                  \"Show rug marks\", \n",
+        "                  value = False)"
+      ],
+      "id": "5587e74e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Column"
+      ],
+      "id": "f56ed728"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "@render.plot\n",
+        "def displot():\n",
+        "    sns.displot(\n",
+        "        data=penguins, \n",
+        "        hue=\"species\",\n",
+        "        multiple=\"stack\",\n",
+        "        x=input.x(),\n",
+        "        rug=input.rug(),\n",
+        "        kind=input.dist())"
+      ],
+      "id": "da02eb25",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "C:\\DS\\miniconda3\\envs\\shiny\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
